@@ -1,0 +1,16 @@
+﻿# The image dataset (2.6 GB) is not part of the repository
+HAM10000_images/
+.ipynb_checkpoints/
+
+# Uploaded test images from the Flask demo
+cnn_app/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+.DS_Store
+Thumbs.db
