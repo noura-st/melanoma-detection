@@ -4,36 +4,38 @@ Binary classification of dermoscopic skin lesions (melanoma vs. benign) on the
 HAM10000 dataset, comparing a from-scratch CNN against eight classical scikit-learn
 pipelines — with a working Flask demo.
 
-> **Academic project, research only. Absolutely not a medical device.** The honest
-> headline of this repo is that the model with the best accuracy is also the one
-> you would never ship.
+> **Academic project, research only. Absolutely not a medical device.**
 
-## The interesting result
+## The headline
 
-Classical models win on accuracy but lose the thing that matters. Melanoma is
-~11% of HAM10000, so a model can look excellent while missing most cancers:
+The model with the best accuracy is also the one you would never ship. Melanoma is
+~11% of HAM10000, so a model can look excellent while missing most cancers — and the
+accuracy metric hides it completely:
 
-| Model | Accuracy | Precision | Recall | F1 | AUC |
-|---|---|---|---|---|---|
-| CNN (3 conv blocks) | 0.910 | 0.700 | **0.310** | 0.430 | 0.87 |
-| Voting Classifier | 0.886 | 0.436 | 0.076 | 0.130 | 0.82 |
-| SVM (RBF) | 0.776 | 0.282 | **0.655** | 0.394 | 0.84 |
-| Random Forest | 0.886 | 0.250 | 0.013 | 0.025 | 0.81 |
-| Logistic Regression | 0.822 | 0.241 | 0.278 | 0.258 | 0.67 |
-| Naive Bayes | 0.734 | 0.209 | 0.498 | 0.294 | 0.65 |
-| KNN | 0.810 | 0.220 | 0.040 | 0.070 | 0.67 |
-
-*(from the notebook's final comparison cell)*
+| Model | Accuracy | Recall | AUC |
+|---|---|---|---|
+| CNN (3 conv blocks) | 0.910 | **0.310** | 0.87 |
+| Voting Classifier | 0.886 | 0.076 | 0.82 |
+| SVM (RBF) | 0.776 | **0.655** | 0.84 |
+| Random Forest | 0.886 | 0.013 | 0.81 |
 
 **Read the recall column, not the accuracy column.** The CNN reaches 91% accuracy
-while catching only 31% of melanomas — it learned "benign" is the safe answer.
-Random Forest is worse: 88.6% accuracy, 1.3% recall, i.e. it finds almost nothing.
-The SVM is the only model with a usable recall (65%) and it pays for that with the
-lowest accuracy of the strong models. In a screening context the trade-off that
-matters is *false negatives*, and accuracy hides it completely.
+while catching only 31% of melanomas; Random Forest is worse still, at 1.3% recall.
+The SVM is the only model with a usable recall and it pays for that with lower
+accuracy. In screening, the trade-off that matters is false negatives.
 
-That inversion is the whole point of this project: with imbalanced medical data,
-the metric you optimise decides what the model becomes.
+## What I built
+
+- **A from-scratch CNN** — 3 convolution blocks with batch norm, augmentation,
+  Adam at 1e-4, trained to 91% accuracy / 0.87 AUC.
+- **Eight classical baselines** — logistic regression, SVM, random forest, KNN,
+  naive Bayes, plus voting and stacking ensembles, evaluated on the same data.
+- **A working Flask demo** — upload a lesion photo, get a prediction and a
+  probability, with the threshold deliberately biased toward sensitivity.
+- **A result worth defending** — the comparison table above, and the argument for
+  why accuracy is the wrong headline metric on imbalanced medical data.
+
+`Python` · `TensorFlow/Keras` · `scikit-learn` · `OpenCV` · `pandas` · `Flask`
 
 ## What's in here
 
