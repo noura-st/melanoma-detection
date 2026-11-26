@@ -14,6 +14,14 @@ The model with the best accuracy is also the one you would never ship. Melanoma 
 ~11% of HAM10000, so a model can look excellent while missing most cancers — and the
 accuracy metric hides it completely:
 
+<p align="center">
+  <img src="docs/figures/class-imbalance.png" width="480" alt="Class distribution: melanoma is about 11% of the dataset">
+</p>
+
+That chart is the whole problem in one picture: 8,700 benign lesions against roughly
+1,100 melanomas. A model that answers "benign" every time scores about 89% accuracy
+and finds nothing.
+
 | Model | Accuracy | Recall | AUC |
 |---|---|---|---|
 | CNN (3 conv blocks) | 0.910 | **0.310** | 0.87 |
@@ -21,10 +29,30 @@ accuracy metric hides it completely:
 | SVM (RBF) | 0.776 | **0.655** | 0.84 |
 | Random Forest | 0.886 | 0.013 | 0.81 |
 
+<p align="center">
+  <img src="docs/figures/roc-cnn.png" width="300" alt="ROC curve, CNN, AUC 0.87">
+  <img src="docs/figures/roc-svm.png" width="300" alt="ROC curve, SVM, AUC 0.84">
+  <img src="docs/figures/roc-random-forest.png" width="300" alt="ROC curve, random forest, AUC 0.81">
+</p>
+
 **Read the recall column, not the accuracy column.** The CNN reaches 91% accuracy
-while catching only 31% of melanomas; Random Forest is worse still, at 1.3% recall.
-The SVM is the only model with a usable recall and it pays for that with lower
-accuracy. In screening, the trade-off that matters is false negatives.
+while catching only 31% of melanomas. The confusion matrix says it plainly:
+
+<p align="center">
+  <img src="docs/figures/confusion-cnn.png" width="360" alt="CNN confusion matrix: 153 melanomas missed, 70 caught">
+</p>
+
+153 melanomas predicted benign, 70 caught. Random Forest is worse still at 1.3%
+recall. The SVM is the only model with a usable recall and it pays for that with
+lower accuracy. In screening, the trade-off that matters is false negatives.
+
+<p align="center">
+  <img src="docs/figures/training-curves.png" width="720" alt="Training and validation accuracy and loss over 100 epochs">
+</p>
+
+The training curves show the same thing from the other side: validation accuracy
+sits flat at ~0.9 from epoch 2, which looks like convergence and is actually the
+model learning to say "benign".
 
 ## What I built
 
@@ -50,6 +78,7 @@ accuracy. In screening, the trade-off that matters is false negatives.
 │   ├── templates/index.html
 │   ├── static/style.css
 │   └── cnn_model.h5          trained weights, 38 MB
+├── docs/figures/             the seven plots shown above, extracted from the notebook
 ├── HAM10000_metadata.csv     10,015 rows: lesion id, diagnosis, age, sex, site
 └── kfold_logistic_regression_results.csv
 ```
