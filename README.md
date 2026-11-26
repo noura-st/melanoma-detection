@@ -105,26 +105,25 @@ A minimal Flask UI: upload a lesion photo, get `Melanoma` / `Benign` plus a
 probability, thresholded at 0.2 rather than 0.5 — the demo deliberately biases
 toward sensitivity, consistent with the recall discussion above.
 
-```bash
-cd cnn_app
-pip install flask numpy opencv-python pillow tensorflow
-python app.py            # http://127.0.0.1:5000
-```
-
 `cnn_model.h5` is loaded with `compile=False` so it runs regardless of your Keras
-version.
+version, and the model is 38 MB — it is committed, so the demo needs no training
+step.
 
-## Reproducing the notebook
+## The notebook
 
-```bash
-pip install tensorflow scikit-learn pandas numpy matplotlib seaborn opencv-python
-jupyter notebook notebooks/Melanoma.ipynb
-```
+Written and run on **Python 3.10** with **TensorFlow 2.x**, **scikit-learn**,
+OpenCV, pandas, matplotlib and seaborn. The notebook holds 66 cells: EDA,
+preprocessing, the CNN, the eight classical baselines, ROC curves and the
+five-fold cross-validation.
 
-**The image set is not in this repo** (2.6 GB, 10,015 JPEGs). Download HAM10000 from
-Kaggle and drop the images into `HAM10000_images/` next to the CSV, with filenames
-matching the `image_id` column. The notebook reads
-`../HAM10000_metadata.csv`, so keep the folder layout above.
+**The image set is not in this repo.** The 10,015 JPEGs are 2.6 GB, so only the
+metadata CSV is committed. HAM10000 is public on Kaggle (CC BY-NC 4.0); the
+notebook expects the images in `HAM10000_images/` beside the metadata, one level
+above `notebooks/`.
+
+That means the notebook runs end to end only with the full dataset present. The
+figures in `docs/figures/` are the outputs from my run, so the results can be read
+without downloading 2.6 GB first.
 
 ## What I would change next
 
