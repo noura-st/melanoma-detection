@@ -18,9 +18,9 @@ accuracy metric hides it completely:
   <img src="docs/figures/class-imbalance.png" width="480" alt="Class distribution: melanoma is about 11% of the dataset">
 </p>
 
-That chart is the whole problem in one picture: 8,700 benign lesions against roughly
-1,100 melanomas. A model that answers "benign" every time scores about 89% accuracy
-and finds nothing.
+That chart is the whole problem in one picture: 8,902 benign lesions against 1,113
+melanomas — 11.1%. A model that answers "benign" every time scores about 89%
+accuracy and finds nothing.
 
 | Model | Accuracy | Recall | AUC |
 |---|---|---|---|
