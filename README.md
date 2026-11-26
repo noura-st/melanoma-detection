@@ -4,6 +4,8 @@ Binary classification of dermoscopic skin lesions (melanoma vs. benign) on the
 HAM10000 dataset, comparing a from-scratch CNN against eight classical scikit-learn
 pipelines — with a working Flask demo.
 
+`Python` · `TensorFlow/Keras` · `scikit-learn` · `OpenCV` · `pandas` · `Flask` · **10,015 images** · **8 models compared** · **5-fold CV** · **ROC/AUC**
+
 > **Academic project, research only. Absolutely not a medical device.**
 
 ## The headline
